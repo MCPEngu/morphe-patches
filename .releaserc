@@ -33,7 +33,10 @@
         }
     ],
     [
-      "@MorpheApp/changelog", {
+      "@semantic-release/changelog"
+    ],
+    [
+      "./tools/prepare-release-json.js", {
         "releaseJson": {
           "path": "patches-bundle.json",
           "downloadUrlTemplate": "https://github.com/${owner}/${repo}/releases/download/v${version}/patches-${version}.mpp",

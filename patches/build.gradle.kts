@@ -1,12 +1,11 @@
-group = "app.template"
+group = "app.mcpengu"
 
 patches {
-    // TODO: Update this section with your project details.
     about {
-        name = "UserXYZ Patches"
+        name = "MCPEngu Patches"
         description = "Patches for apps I like"
-        source = "git@github.com:UserXYZ/morphe-patches.git"
-        author = "Awesome dev"
+        source = "https://github.com/MCPEngu/morphe-patches"
+        author = "MCPEngu"
         contact = "na"
         website = "na"
         license = "GPLv3"
