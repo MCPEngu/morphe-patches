@@ -9,20 +9,15 @@ Add these patches to Morphe: https://morphe.software/add-source?github=MCPEngu/m
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
+> **[v1.0.0-dev.1](https://github.com/MCPEngu/morphe-patches/releases/tag/v1.0.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**17 patches** across **5 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
-<!-- Do not modify this section by hand. The patch list is generated when release.yml creates a new release.
-
-     If you wish for the patches list to be collapsed, then remove the word 'EXPANDED' from the comment tag above.
-
-     If you wish to manually keep this list updated then remove the PATCHES_START and PATCHES_END
-     comment blocks entirely. -->
-
-#### A list of your patches will automatically be shown here after your first patches release is created.
-
-&nbsp;
-
-<!-- The patches end tag is intentionally placed here so the first release will clean up
-     the developer instructions below. -->
+| # | App | Patches | Version | Package |
+|---|---|---|---|---|
+| 1 | [**Bitwarden**](PATCHES.md#bitwarden-comx8bitbitwarden) | 2 | — | [`com.x8bit.bitwarden`](https://play.google.com/store/apps/details?id=com.x8bit.bitwarden) |
+| 2 | [**KeePassDX**](PATCHES.md#keepassdx-comkunzisoftkeepassfree) | 1 | — | [`com.kunzisoft.keepass.free`](https://play.google.com/store/apps/details?id=com.kunzisoft.keepass.free) |
+| 3 | [**KeePassDX (Libre)**](PATCHES.md#keepassdx-libre-comkunzisoftkeepasslibre) | 1 | — | [`com.kunzisoft.keepass.libre`](https://play.google.com/store/apps/details?id=com.kunzisoft.keepass.libre) |
+| 4 | [**KeePassDX Pro**](PATCHES.md#keepassdx-pro-comkunzisoftkeepasspro) | 1 | — | [`com.kunzisoft.keepass.pro`](https://play.google.com/store/apps/details?id=com.kunzisoft.keepass.pro) |
+| 5 | [**Samsung Internet**](PATCHES.md#samsung-internet-comsecandroidappsbrowser) | 12 | `31.0.2.63` | [`com.sec.android.app.sbrowser`](https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser) |
 <!-- PATCHES_END -->
 
 ## 🧑‍💻 Dev usage
