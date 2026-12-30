@@ -5,6 +5,10 @@
 # Log file
 *.log
 
+# Kotlin/Native compiled files
+*.kexe
+.kotlin
+
 # BlueJ files
 *.ctxt
 
@@ -109,6 +113,7 @@ gradle-app.setting
 
 # Cache of project
 .gradletasknamecache
+tools/__pycache__
 
 # # Work around https://youtrack.jetbrains.com/issue/IDEA-116898
 # gradle/wrapper/gradle-wrapper.properties
@@ -131,3 +136,20 @@ local.properties
 
 # Eclipse-style output mirror
 bin/
+
+# Docs
+docs/
+
+# Agent/tool working artifacts
+.anim_frames/
+.claude/
+.superpowers/
+.rec/
+.mcp.json
+
+# Patch bundles and APK signature files
+*.mpp
+*.idsig
+
+# Bundled DevTools frontend required by the Developer tools patch (despite *.zip above)
+!patches/src/main/resources/sbrowser/devtools-frontend.zip

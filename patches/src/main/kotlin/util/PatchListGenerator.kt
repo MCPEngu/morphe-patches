@@ -22,16 +22,19 @@ fun main() {
         }!!.first()
     )
     val loadedPatches = loadPatchesFromJar(patchFiles)
-    val patchClassLoader = URLClassLoader(patchFiles.map { it.toURI().toURL() }.toTypedArray())
-    val manifest = patchClassLoader.getResources("META-INF/MANIFEST.MF")
+    URLClassLoader(patchFiles.map { it.toURI().toURL() }.toTypedArray(), null).use { patchClassLoader ->
+        val manifest = patchClassLoader.getResources("META-INF/MANIFEST.MF")
 
-    while (manifest.hasMoreElements()) {
-        Manifest(manifest.nextElement().openStream())
-            .mainAttributes
-            .getValue("Version")
-            ?.let {
-                generatePatchList(it, loadedPatches)
+        while (manifest.hasMoreElements()) {
+            manifest.nextElement().openStream().use { stream ->
+                Manifest(stream)
+                    .mainAttributes
+                    .getValue("Version")
+                    ?.let {
+                        generatePatchList(it, loadedPatches)
+                    }
             }
+        }
     }
 }
 
@@ -45,7 +48,7 @@ private fun generatePatchList(version: String, patches: Set<Patch<*>>) {
             description = patch.description,
             default = patch.default,
             category = patch.category,
-            dependencies = patch.dependencies.map { it.javaClass.simpleName },
+            dependencies = patch.dependencies.map { it.name ?: it.javaClass.simpleName },
             // Map each Compatibility to a JsonCompatibility object with full metadata.
             // Patches with null compatiblePackages are universal (apply to any app).
             compatiblePackages = patch.compatibility?.map { compat ->
