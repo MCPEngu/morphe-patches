@@ -44,6 +44,17 @@ See the [patcher documentation](https://github.com/MorpheApp/morphe-patcher/blob
 - Run `./gradlew buildAndroid`
 - The built patches .mpp file is found in `patches/build/libs/patches-*.mpp`
 
+### 🔏 Signing releases
+
+Releases are signed when the `MORPHE_SIGNING_KEY` repository secret is set. To create or replace the signing key:
+
+1. Run `./gradlew generateSigningKey`. It creates `morphe-signing.pub` and `morphe-signing.key`.
+2. Commit `morphe-signing.pub`. Never commit `morphe-signing.key`; it is ignored by git.
+3. Add the content of `morphe-signing.key` as the `MORPHE_SIGNING_KEY` secret in the repository settings
+   (Settings > Secrets and variables > Actions), then keep a backup of the key somewhere safe and delete the file.
+
+Every release, including dev pre-releases, is signed from then on. If the key is lost or leaks, create a new one the same way; users have to confirm the new key in Morphe Manager before the next release.
+
 ## 📜 License
 
 MCPEngu Patches are licensed under the [GNU General Public License v3.0](LICENSE)
