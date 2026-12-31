@@ -1,3 +1,9 @@
+## [1.0.1-dev.2](https://github.com/MCPEngu/morphe-patches/compare/v1.0.1-dev.1...v1.0.1-dev.2) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* Rename internal account type suffix to .signin.ss ([d458797](https://github.com/MCPEngu/morphe-patches/commit/d458797b98d3dc2b9b28476e3f18993a143308a6))
+
 ## [1.0.1-dev.1](https://github.com/MCPEngu/morphe-patches/compare/v1.0.0...v1.0.1-dev.1) (2026-12-31)
 
 ### 🐛 Bug Fixes
