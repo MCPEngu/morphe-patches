@@ -1,3 +1,9 @@
+## [1.0.1-dev.1](https://github.com/MCPEngu/morphe-patches/compare/v1.0.0...v1.0.1-dev.1) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* Change default clone package name to com.sec.android.app.sbrowser.clone ([613ad10](https://github.com/MCPEngu/morphe-patches/commit/613ad10abcde0ceb67a1c2064b87d5f3f358df94))
+
 ## 1.0.0 (2026-12-31)
 
 ### ✨ New Features
