@@ -167,7 +167,7 @@ private inline fun ignoreMissingFile(block: () -> Unit) {
 
 @Suppress("unused")
 internal val addSamsungCloneManifestPatch = resourcePatch(
-    description = "Renames Samsung Internet's manifest so the patched build installs side by side."
+    description = "Renames Samsung Browser's manifest so the patched build installs side by side."
 ) {
     compatibleWith(SAMSUNG_BROWSER)
 
@@ -358,9 +358,9 @@ internal val addSamsungCloneManifestPatch = resourcePatch(
  */
 @Suppress("unused")
 val samsungClonePatch = bytecodePatch(
-    name = "Clone Samsung Internet",
+    name = "Clone Samsung Browser",
     description =
-        "Renames the app and its package ID so the patched build installs side by side with stock Samsung Internet.",
+        "Renames the app and its package ID so the patched build installs side by side with stock Samsung Browser.",
     default = true
 ) {
     compatibleWith(SAMSUNG_BROWSER)
@@ -370,7 +370,7 @@ val samsungClonePatch = bytecodePatch(
         key = "sbrowserCloneAppName",
         default = DEFAULT_CLONE_APP_NAME,
         title = "App name",
-        description = "Launcher and Android system name for the patched Samsung Internet build.",
+        description = "Launcher and Android system name for the patched Samsung Browser build.",
         required = true
     ) {
         !it.isNullOrBlank() && it.trim().length <= 80
@@ -548,7 +548,7 @@ val samsungClonePatch = bytecodePatch(
             }
         }
         println(
-            "Clone Samsung Internet: rewrote $rewrittenStrings package-scoped DEX string constants " +
+            "Clone Samsung Browser: rewrote $rewrittenStrings package-scoped DEX string constants " +
                 "and $rewrittenAccountTypes internal accountType constants"
         )
     }

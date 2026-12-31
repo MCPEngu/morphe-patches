@@ -15,7 +15,7 @@ import app.morphe.patcher.patch.bytecodePatch
 val samsungEnableExtensionsPatch = bytecodePatch(
     name = "Enable extensions",
     description =
-        "Enables Samsung Internet's extension system end to end: keeps the SIX runtime on " +
+        "Enables Samsung Browser's extension system end to end: keeps the SIX runtime on " +
             "independently of the remote config, keeps sideloaded CRX extensions installed, " +
             "opens extension options pages through the browser's own tab API, provides the " +
             "internet://extensions page and its extension details (including Allow User " +

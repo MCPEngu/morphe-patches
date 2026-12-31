@@ -51,7 +51,7 @@ private const val SBX_EXTENSION_POPUP =
 @Suppress("unused")
 internal val addSamsungExtensionsManifestPatch = resourcePatch(
     description =
-        "Registers the Samsung Internet SIX extension helper components."
+        "Registers the Samsung Browser SIX extension helper components."
 ) {
     compatibleWith(SAMSUNG_BROWSER)
 
@@ -325,7 +325,7 @@ internal val samsungSixCrxOnlyPatch = bytecodePatch(
 @Suppress("unused")
 internal val samsungSixEnablePatch = bytecodePatch(
     description =
-        "Keeps Samsung Internet's SIX extension runtime enabled independently of the " +
+        "Keeps Samsung Browser's SIX extension runtime enabled independently of the " +
                 "server-provided global config, so the Add-ons switch works and installed " +
                 "extensions load on pages even when the config cannot be fetched.",
     default = true

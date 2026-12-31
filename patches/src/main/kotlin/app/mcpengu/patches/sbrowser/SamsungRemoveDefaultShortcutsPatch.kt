@@ -52,7 +52,7 @@ private val quickAccessInitFingerprint = Fingerprint(
 val samsungRemoveDefaultShortcutsPatch = bytecodePatch(
     name = "Remove default shortcuts",
     description =
-        "Removes Samsung Internet's online default Quick Access shortcuts while keeping the " +
+        "Removes Samsung Browser's online default Quick Access shortcuts while keeping the " +
             "Add shortcut (+) button and any user-added shortcuts.",
     default = true
 ) {

@@ -251,7 +251,7 @@ private val renameDevToolsSocketPatch = resourcePatch {
                 if (newMatches.isNotEmpty()) continue // already renamed
                 throw PatchException(
                     "DevTools socket name \"${SOCKET_OLD.toString(Charsets.US_ASCII)}\" not found in " +
-                        "lib/$abi/libterrace.so; the native layout changed for this Samsung Internet version.",
+                        "lib/$abi/libterrace.so; the native layout changed for this Samsung Browser version.",
                 )
             }
             if (oldMatches.size > 1) {
@@ -284,8 +284,8 @@ val samsungDevToolsPatch = bytecodePatch(
                 "full Chrome DevTools (Elements, Console, Sources, Network, Performance, " +
                 "Memory, Application, ...) for the current tab in a new " +
                 "devtools://devtools/bundled/devtools_app.html tab. Also renames the browser's " +
-                "DevTools socket so the patched app works alongside the stock Samsung Internet. " +
-                "The frontend for Samsung Internet 31.0.2.63 is bundled and served locally.",
+                "DevTools socket so the patched app works alongside the stock Samsung Browser. " +
+                "The frontend for Samsung Browser 31.0.2.63 is bundled and served locally.",
     default = true
 ) {
     compatibleWith(SAMSUNG_BROWSER)

@@ -6,7 +6,7 @@ import app.morphe.patcher.patch.Compatibility
 
 internal object Constants {
     val SAMSUNG_BROWSER = Compatibility(
-        name = "Samsung Internet",
+        name = "Samsung Browser",
         packageName = "com.sec.android.app.sbrowser",
         apkFileType = ApkFileType.APK,
         appIconColor = 0x1B70E8,

@@ -102,7 +102,7 @@ internal val samsungNativeWebStoreInstallPatch = resourcePatch(
             matches,
             GUARD,
             "enable-download-webstore gate pattern not found in $LIBTERRACE; " +
-                "the native layout changed for this Samsung Internet version.",
+                "the native layout changed for this Samsung Browser version.",
             "enable-download-webstore gate pattern is not unique in $LIBTERRACE; " +
                 "refusing to patch an ambiguous match.",
         )
@@ -110,7 +110,7 @@ internal val samsungNativeWebStoreInstallPatch = resourcePatch(
             matches,
             GUARD_C,
             "DownloadCrx prodversion gate pattern not found in $LIBTERRACE; " +
-                "the native layout changed for this Samsung Internet version.",
+                "the native layout changed for this Samsung Browser version.",
             "DownloadCrx prodversion gate pattern is not unique in $LIBTERRACE; " +
                 "refusing to patch an ambiguous match.",
         )

@@ -70,7 +70,7 @@ private val mediaHandlerRemoveObserversFingerprint = Fingerprint(
 val samsungUnlimitedTabsPatch = bytecodePatch(
     name = "Unlimited tabs",
     description =
-        "Removes the 99-tab limit: Samsung Internet silently closes the oldest tab with " +
+        "Removes the 99-tab limit: Samsung Browser silently closes the oldest tab with " +
                 "a \"Max tabs reached (99). Oldest tab closed.\" snackbar once 99 tabs are " +
                 "open across all windows. This patch makes the tab limit unlimited, so new " +
                 "tabs are never rejected and session restore no longer drops tabs.",

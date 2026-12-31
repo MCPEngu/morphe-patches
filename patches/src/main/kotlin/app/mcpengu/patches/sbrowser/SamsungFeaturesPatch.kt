@@ -57,7 +57,7 @@ private val permissionTagNames = setOf(
 
 /**
  * Fixes manifest conflicts that cause "App not installed" when patching Samsung Internet without
- * the Clone patch (`-d "Clone Samsung Internet"`), and enables SBrowser's built-in
+ * the Clone patch (`-d "Clone Samsung Browser"`), and enables SBrowser's built-in
  * `com.internet.app.signin` account authenticator service in `AndroidManifest.xml`:
  *
  * 1. Scopes the 3 legacy un-namespaced permissions (`com.sec.android.app.browser.permission.HOMEPAGE`,

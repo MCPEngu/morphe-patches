@@ -54,7 +54,7 @@ private val PATCHED_CBZ = intArrayOf(0x9c, 0x05, 0x00, 0xb4) // cbz x28, #0xb0
 internal val samsungUserScriptApiPatch = resourcePatch(
     description =
         "Exposes the chrome.userScripts extension API so a userscript manager " +
-            "can register userscripts in Samsung Internet.",
+            "can register userscripts in Samsung Browser.",
 ) {
     compatibleWith(SAMSUNG_BROWSER)
 
@@ -71,7 +71,7 @@ internal val samsungUserScriptApiPatch = resourcePatch(
             matches,
             MATCH,
             "Delegated-availability-check pattern not found in $LIBTERRACE; " +
-                "the native layout changed for this Samsung Internet version.",
+                "the native layout changed for this Samsung Browser version.",
             "Delegated-availability-check pattern is not unique in $LIBTERRACE; " +
                 "refusing to patch an ambiguous match.",
         )

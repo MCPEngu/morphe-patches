@@ -502,7 +502,7 @@ private val alarmManagerSchedulerOnReceiveFingerprint = Fingerprint(
 val samsungDisableTelemetryPatch = bytecodePatch(
     name = "Disable telemetry and analytics",
     description =
-        "Stops and removes Samsung Analytics (SALogging/DiagMon), Samsung Internet usage and " +
+        "Stops and removes Samsung Analytics (SALogging/DiagMon), Samsung Browser usage and " +
             "statistics logs (SILog), Context Survey logs (AppLogging), activation telemetry, " +
             "Chromium UMA metrics, Firelog telemetry, and crash reports while keeping Sync, " +
             "Galaxy AI, Samsung Account, and other services intact.",
