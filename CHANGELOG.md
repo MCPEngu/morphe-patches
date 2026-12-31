@@ -1,3 +1,9 @@
+## [1.0.0-dev.4](https://github.com/MCPEngu/morphe-patches/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* Remove KeePassDX and Bitwarden screen capture patches ([1911d77](https://github.com/MCPEngu/morphe-patches/commit/1911d7785e027e63f3c541af9e5896ae2878be64))
+
 ## [1.0.0-dev.3](https://github.com/MCPEngu/morphe-patches/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-31)
 
 ### 🐛 Bug Fixes

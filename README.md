@@ -9,15 +9,12 @@ Add these patches to Morphe: https://morphe.software/add-source?github=MCPEngu/m
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.0.0-dev.3](https://github.com/MCPEngu/morphe-patches/releases/tag/v1.0.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**17 patches** across **5 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.0-dev.4](https://github.com/MCPEngu/morphe-patches/releases/tag/v1.0.0-dev.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**13 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Bitwarden**](PATCHES.md#bitwarden-comx8bitbitwarden) | 2 | — | [`com.x8bit.bitwarden`](https://play.google.com/store/apps/details?id=com.x8bit.bitwarden) |
-| 2 | [**KeePassDX**](PATCHES.md#keepassdx-comkunzisoftkeepassfree) | 1 | — | [`com.kunzisoft.keepass.free`](https://play.google.com/store/apps/details?id=com.kunzisoft.keepass.free) |
-| 3 | [**KeePassDX (Libre)**](PATCHES.md#keepassdx-libre-comkunzisoftkeepasslibre) | 1 | — | [`com.kunzisoft.keepass.libre`](https://play.google.com/store/apps/details?id=com.kunzisoft.keepass.libre) |
-| 4 | [**KeePassDX Pro**](PATCHES.md#keepassdx-pro-comkunzisoftkeepasspro) | 1 | — | [`com.kunzisoft.keepass.pro`](https://play.google.com/store/apps/details?id=com.kunzisoft.keepass.pro) |
-| 5 | [**Samsung Browser**](PATCHES.md#samsung-browser-comsecandroidappsbrowser) | 12 | `31.0.2.63` | [`com.sec.android.app.sbrowser`](https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser) |
+| 1 | [**Bitwarden**](PATCHES.md#bitwarden-comx8bitbitwarden) | 1 | — | [`com.x8bit.bitwarden`](https://play.google.com/store/apps/details?id=com.x8bit.bitwarden) |
+| 2 | [**Samsung Browser**](PATCHES.md#samsung-browser-comsecandroidappsbrowser) | 12 | `31.0.2.63` | [`com.sec.android.app.sbrowser`](https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser) |
 <!-- PATCHES_END -->
 
 ## 🧑‍💻 Dev usage

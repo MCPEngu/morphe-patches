@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0-dev.3",
+  "version": "1.0.0-dev.4",
   "patches": [
     {
       "name": "Allow patched browser passkeys",
@@ -47,113 +47,6 @@
           "values": null
         }
       ]
-    },
-    {
-      "name": "Allow patched browser passkeys",
-      "description": "Adds patched/cloned browsers to KeePassDX's assets/passkeys_privileged_apps_community.json allowlist.",
-      "default": true,
-      "category": null,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.kunzisoft.keepass.free",
-          "name": "KeePassDX",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#4CAF50",
-          "signatures": null,
-          "targets": [
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        },
-        {
-          "packageName": "com.kunzisoft.keepass.libre",
-          "name": "KeePassDX (Libre)",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#4CAF50",
-          "signatures": null,
-          "targets": [
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        },
-        {
-          "packageName": "com.kunzisoft.keepass.pro",
-          "name": "KeePassDX Pro",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#4CAF50",
-          "signatures": null,
-          "targets": [
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "browserPackages",
-          "title": "Browser package names",
-          "description": "Comma-separated browser package names to trust for Passkeys.",
-          "required": false,
-          "type": "kotlin.String",
-          "default": "com.sec.android.app.sbrowser.morphe,com.sec.android.app.sbrowser",
-          "values": null
-        },
-        {
-          "key": "certSha256Fingerprints",
-          "title": "Signing certificate SHA-256 fingerprints",
-          "description": "Comma-separated colon-hex SHA-256 certificate fingerprints to trust.",
-          "required": false,
-          "type": "kotlin.String",
-          "default": "F1:50:AB:CE:13:82:AD:F8:8A:7F:FE:06:4D:96:AE:0E:2B:2B:58:B7:C0:6F:02:3D:E7:10:61:A4:DD:E8:EA:FF",
-          "values": null
-        }
-      ]
-    },
-    {
-      "name": "Allow screen capture",
-      "description": "Disables WindowManager.LayoutParams.FLAG_SECURE in Bitwarden so screen capture, screenshots, and remote test viewers do not show a black screen.",
-      "default": false,
-      "category": null,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.x8bit.bitwarden",
-          "name": "Bitwarden",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#175DDC",
-          "signatures": null,
-          "targets": [
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
     },
     {
       "name": "Clone Samsung Browser",

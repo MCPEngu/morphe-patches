@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.3** (`dev`) · **17 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.4** (`dev`) · **13 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -9,31 +9,6 @@
 | Patch | Details |
 |---|---|
 | **Allow patched browser passkeys** | Adds patched/cloned browsers to Bitwarden's assets/fido2_privileged_community.json allowlist so passkeys work with re-signed browsers builds.<br><sub>Options: Browser package names, Signing certificate SHA-256 fingerprints</sub> |
-| **Allow screen capture** | Disables WindowManager.LayoutParams.FLAG_SECURE in Bitwarden so screen capture, screenshots, and remote test viewers do not show a black screen. |
-
----
-
-## KeePassDX (com.kunzisoft.keepass.free)
-
-| Patch | Details |
-|---|---|
-| **Allow patched browser passkeys** | Adds patched/cloned browsers to KeePassDX's assets/passkeys_privileged_apps_community.json allowlist.<br><sub>Options: Browser package names, Signing certificate SHA-256 fingerprints</sub> |
-
----
-
-## KeePassDX (Libre) (com.kunzisoft.keepass.libre)
-
-| Patch | Details |
-|---|---|
-| **Allow patched browser passkeys** | Adds patched/cloned browsers to KeePassDX's assets/passkeys_privileged_apps_community.json allowlist.<br><sub>Options: Browser package names, Signing certificate SHA-256 fingerprints</sub> |
-
----
-
-## KeePassDX Pro (com.kunzisoft.keepass.pro)
-
-| Patch | Details |
-|---|---|
-| **Allow patched browser passkeys** | Adds patched/cloned browsers to KeePassDX's assets/passkeys_privileged_apps_community.json allowlist.<br><sub>Options: Browser package names, Signing certificate SHA-256 fingerprints</sub> |
 
 ---
 
