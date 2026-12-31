@@ -41,7 +41,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public final class SamsungAccountProfileBridge {
     private static final String TAG = "app.mcpengu.sbr.Profile";
 
-    private static final String PREF_NAME = "morphe_sa_profile";
+    private static final String PREF_NAME = "ss_sa_profile";
     private static final String KEY_USER_ID = "user_id";
     private static final String KEY_PHOTO_URL = "photo_url";
     private static final String KEY_GIVEN_NAME = "given_name";

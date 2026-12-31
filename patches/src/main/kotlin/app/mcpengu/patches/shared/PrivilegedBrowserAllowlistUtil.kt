@@ -7,7 +7,7 @@ package app.mcpengu.patches.shared
  */
 internal object PrivilegedBrowserAllowlistUtil {
     const val DEFAULT_BROWSER_PACKAGES =
-        "com.sec.android.app.sbrowser.morphe,com.sec.android.app.sbrowser"
+        "com.sec.android.app.sbrowser.clone,com.sec.android.app.sbrowser"
 
     const val DEFAULT_CERT_SHA256 =
         "F1:50:AB:CE:13:82:AD:F8:8A:7F:FE:06:4D:96:AE:0E:2B:2B:58:B7:C0:6F:02:3D:E7:10:61:A4:DD:E8:EA:FF"

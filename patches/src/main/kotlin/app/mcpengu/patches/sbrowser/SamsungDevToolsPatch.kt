@@ -166,13 +166,13 @@ private val devToolsNavigationStartedFingerprint = Fingerprint(
  * DevTools then dies with "open failed: Permission denied" until stock is force-stopped.
  *
  * The fix renames the socket per build: {@code Terrace_devtools_remote} ->
- * {@code MorpheS_devtools_remote} - the SAME LENGTH (23 bytes), so every ADRP+ADD reference
+ * {@code ssbrows_devtools_remote} - the SAME LENGTH (23 bytes), so every ADRP+ADD reference
  * stays valid (one reference site, 0x667b7d8, verified in 31.0.2.63 arm64). The Java
  * clients in the extension ({@code DevToolsSocket}/{@code SbxDevTools}) try the renamed
  * name first and fall back to the stock name / any {@code *_devtools_remote} scan.
  */
 private val SOCKET_OLD = "Terrace_devtools_remote".toByteArray(Charsets.US_ASCII)
-private val SOCKET_NEW = "MorpheS_devtools_remote".toByteArray(Charsets.US_ASCII)
+private val SOCKET_NEW = "ssbrows_devtools_remote".toByteArray(Charsets.US_ASCII)
 
 /**
  * Serves the DevTools frontend for the browser's Chromium revision (what Chrome serves at

@@ -21,7 +21,7 @@ import org.w3c.dom.Element
 
 private const val ORIGINAL_PACKAGE = "com.sec.android.app.sbrowser"
 private const val LEGACY_INTERNAL_ACCOUNT_TYPE = "com.internet.app.signin"
-private const val UNCLONED_INTERNAL_ACCOUNT_TYPE = "$ORIGINAL_PACKAGE.signin.morphe"
+private const val UNCLONED_INTERNAL_ACCOUNT_TYPE = "$ORIGINAL_PACKAGE.signin.ss"
 private const val LEGACY_BROWSER_PERMISSION_PREFIX = "com.sec.android.app.browser.permission."
 private const val LEGACY_SYNC_AUTHORITY_1 = "com.scloud.sync.SyncClientAuthority"
 private const val LEGACY_SYNC_AUTHORITY_2 = "com.scloud.sync.SyncClientAuthority2"

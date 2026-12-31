@@ -49,7 +49,7 @@ public final class SamsungAccountBridge {
     private static final long ACCOUNT_NULL_CACHE_TTL_MS = 3_000L;
     private static final long SIGNIN_STATE_CACHE_TTL_MS = 5_000L;
 
-    private static final String PREF_STATE_NAME = "morphe_sa_state";
+    private static final String PREF_STATE_NAME = "ss_sa_state";
     private static final String KEY_ACCOUNT_HYDRATED = "account_hydrated";
 
     private static volatile int sHasPrivilegedAccountsPerm = -1;
@@ -387,7 +387,7 @@ public final class SamsungAccountBridge {
         Context ctx = context != null ? context : getAppContext();
         String pkg = ctx != null ? ctx.getPackageName() : getOriginalSbrowserPackageName();
         if (getOriginalSbrowserPackageName().equals(pkg)) {
-            return pkg + ".signin.morphe";
+            return pkg + ".signin.ss";
         }
         return pkg + ".signin";
     }

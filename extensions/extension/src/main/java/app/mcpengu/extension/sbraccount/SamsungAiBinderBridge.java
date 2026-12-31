@@ -1352,7 +1352,7 @@ public final class SamsungAiBinderBridge {
     }
 
     private static final Pattern PACK_SUFFIX_PATTERN = Pattern.compile("^[a-z0-9]{2,12}$");
-    private static final String PREF_TRUSTED_PACK_SIGNERS = "morphe_trusted_langpack_signers";
+    private static final String PREF_TRUSTED_PACK_SIGNERS = "ss_trusted_langpack_signers";
 
     static void recordTrustedPackSigner(Context ctx, String sha256) {
         if (ctx == null || sha256 == null || sha256.isEmpty()) return;

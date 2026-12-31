@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0",
+  "version": "1.0.1-dev.3",
   "patches": [
     {
       "name": "Allow patched browser passkeys",
@@ -34,7 +34,7 @@
           "description": "Comma-separated browser package names to trust for FIDO2 / Passkeys.",
           "required": false,
           "type": "kotlin.String",
-          "default": "com.sec.android.app.sbrowser.morphe,com.sec.android.app.sbrowser",
+          "default": "com.sec.android.app.sbrowser.clone,com.sec.android.app.sbrowser",
           "values": null
         },
         {
@@ -91,7 +91,7 @@
           "description": "Android package ID for side-by-side installation. It must differ from com.sec.android.app.sbrowser.",
           "required": true,
           "type": "kotlin.String",
-          "default": "com.sec.android.app.sbrowser.morphe",
+          "default": "com.sec.android.app.sbrowser.clone",
           "values": null
         }
       ]

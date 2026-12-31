@@ -1,3 +1,21 @@
+## [1.0.1-dev.3](https://github.com/MCPEngu/morphe-patches/compare/v1.0.1-dev.2...v1.0.1-dev.3) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* Rename Morphe identifiers to ss and preserve passkey compatibility ([70412f0](https://github.com/MCPEngu/morphe-patches/commit/70412f035d99afe0bf2955b684e0a7b546a5f9db))
+
+## [1.0.1-dev.2](https://github.com/MCPEngu/morphe-patches/compare/v1.0.1-dev.1...v1.0.1-dev.2) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* Rename internal account type suffix to .signin.ss ([d458797](https://github.com/MCPEngu/morphe-patches/commit/d458797b98d3dc2b9b28476e3f18993a143308a6))
+
+## [1.0.1-dev.1](https://github.com/MCPEngu/morphe-patches/compare/v1.0.0...v1.0.1-dev.1) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* Change default clone package name to com.sec.android.app.sbrowser.clone ([613ad10](https://github.com/MCPEngu/morphe-patches/commit/613ad10abcde0ceb67a1c2064b87d5f3f358df94))
+
 ## 1.0.0 (2026-12-31)
 
 ### ✨ New Features

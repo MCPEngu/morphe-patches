@@ -30,7 +30,7 @@ import java.util.regex.Pattern;
  */
 final class DevToolsSocket {
     /** The socket the patch renames libterrace.so's listener to (preferred, ours per uid). */
-    private static final String SOCKET_OURS = "MorpheS_devtools_remote";
+    private static final String SOCKET_OURS = "ssbrows_devtools_remote";
     /** The stock browser's socket name; only tried when ours is absent (un-patched lib). */
     private static final String SOCKET_STOCK = "Terrace_devtools_remote";
     /** The revision of Samsung Internet 31.0.2.63 (Chromium 148.0.0.55). */

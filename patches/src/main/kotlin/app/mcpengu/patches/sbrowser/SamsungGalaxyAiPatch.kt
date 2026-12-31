@@ -1251,9 +1251,7 @@ val samsungGalaxyAiPatch = bytecodePatch(
         }
 
         classDefForEach { classDef ->
-            if (classDef.type.startsWith("Lapp/mcpengu/") ||
-                classDef.type.startsWith("Lapp/morphe/")
-            ) {
+            if (classDef.type.startsWith("Lapp/mcpengu/")) {
                 return@classDefForEach
             }
             for (method in classDef.methods) {

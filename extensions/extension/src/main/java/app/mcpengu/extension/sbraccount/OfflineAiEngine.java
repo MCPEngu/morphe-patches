@@ -57,7 +57,7 @@ import java.util.function.Consumer;
 public final class OfflineAiEngine {
     private static final String TAG = "app.mcpengu.sbr.Offline";
 
-    private static final String CACHE_ROOT_NAME = "morphe_ai_cache";
+    private static final String CACHE_ROOT_NAME = "ss_ai_cache";
     private static final String CACHE_SUMMARIES_DIR = "summaries";
     private static final String CACHE_TRANS_DIR = "translations";
     private static final int MAX_SUMMARY_CACHE_ENTRIES = 100;
