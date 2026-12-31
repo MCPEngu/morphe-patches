@@ -1,3 +1,9 @@
+## [1.0.1-dev.3](https://github.com/MCPEngu/morphe-patches/compare/v1.0.1-dev.2...v1.0.1-dev.3) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* Rename Morphe identifiers to ss and preserve passkey compatibility ([70412f0](https://github.com/MCPEngu/morphe-patches/commit/70412f035d99afe0bf2955b684e0a7b546a5f9db))
+
 ## [1.0.1-dev.2](https://github.com/MCPEngu/morphe-patches/compare/v1.0.1-dev.1...v1.0.1-dev.2) (2026-12-31)
 
 ### 🐛 Bug Fixes
