@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0-dev.2",
+  "version": "1.0.0-dev.3",
   "patches": [
     {
       "name": "Allow patched browser passkeys",
@@ -156,8 +156,8 @@
       "options": []
     },
     {
-      "name": "Clone Samsung Internet",
-      "description": "Renames the app and its package ID so the patched build installs side by side with stock Samsung Internet.",
+      "name": "Clone Samsung Browser",
+      "description": "Renames the app and its package ID so the patched build installs side by side with stock Samsung Browser.",
       "default": true,
       "category": null,
       "dependencies": [
@@ -166,7 +166,7 @@
       "compatiblePackages": [
         {
           "packageName": "com.sec.android.app.sbrowser",
-          "name": "Samsung Internet",
+          "name": "Samsung Browser",
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#1B70E8",
@@ -186,7 +186,7 @@
         {
           "key": "sbrowserCloneAppName",
           "title": "App name",
-          "description": "Launcher and Android system name for the patched Samsung Internet build.",
+          "description": "Launcher and Android system name for the patched Samsung Browser build.",
           "required": true,
           "type": "kotlin.String",
           "default": "SBrowser Clone",
@@ -205,7 +205,7 @@
     },
     {
       "name": "Developer tools",
-      "description": "Adds a \"Developer tools\" item to Samsung's \"Layout and menus\" customization: on by default in the More menu, hideable, reorderable, and draggable to the toolbar as a button (the arrangement is saved by the browser itself). Opens full Chrome DevTools (Elements, Console, Sources, Network, Performance, Memory, Application, ...) for the current tab in a new devtools://devtools/bundled/devtools_app.html tab. Also renames the browser's DevTools socket so the patched app works alongside the stock Samsung Internet. The frontend for Samsung Internet 31.0.2.63 is bundled and served locally.",
+      "description": "Adds a \"Developer tools\" item to Samsung's \"Layout and menus\" customization: on by default in the More menu, hideable, reorderable, and draggable to the toolbar as a button (the arrangement is saved by the browser itself). Opens full Chrome DevTools (Elements, Console, Sources, Network, Performance, Memory, Application, ...) for the current tab in a new devtools://devtools/bundled/devtools_app.html tab. Also renames the browser's DevTools socket so the patched app works alongside the stock Samsung Browser. The frontend for Samsung Browser 31.0.2.63 is bundled and served locally.",
       "default": true,
       "category": null,
       "dependencies": [
@@ -216,7 +216,7 @@
       "compatiblePackages": [
         {
           "packageName": "com.sec.android.app.sbrowser",
-          "name": "Samsung Internet",
+          "name": "Samsung Browser",
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#1B70E8",
@@ -236,14 +236,14 @@
     },
     {
       "name": "Disable telemetry and analytics",
-      "description": "Stops and removes Samsung Analytics (SALogging/DiagMon), Samsung Internet usage and statistics logs (SILog), Context Survey logs (AppLogging), activation telemetry, Chromium UMA metrics, Firelog telemetry, and crash reports while keeping Sync, Galaxy AI, Samsung Account, and other services intact.",
+      "description": "Stops and removes Samsung Analytics (SALogging/DiagMon), Samsung Browser usage and statistics logs (SILog), Context Survey logs (AppLogging), activation telemetry, Chromium UMA metrics, Firelog telemetry, and crash reports while keeping Sync, Galaxy AI, Samsung Account, and other services intact.",
       "default": true,
       "category": null,
       "dependencies": [],
       "compatiblePackages": [
         {
           "packageName": "com.sec.android.app.sbrowser",
-          "name": "Samsung Internet",
+          "name": "Samsung Browser",
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#1B70E8",
@@ -274,7 +274,7 @@
       "compatiblePackages": [
         {
           "packageName": "com.sec.android.app.sbrowser",
-          "name": "Samsung Internet",
+          "name": "Samsung Browser",
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#1B70E8",
@@ -294,7 +294,7 @@
     },
     {
       "name": "Enable extensions",
-      "description": "Enables Samsung Internet's extension system end to end: keeps the SIX runtime on independently of the remote config, keeps sideloaded CRX extensions installed, opens extension options pages through the browser's own tab API, provides the internet://extensions page and its extension details (including Allow User Scripts, site access and file URL access), adds the Add-ons sub-menu in the More menu, enables native Chrome Web Store install, and exposes the chrome.userScripts extension API.",
+      "description": "Enables Samsung Browser's extension system end to end: keeps the SIX runtime on independently of the remote config, keeps sideloaded CRX extensions installed, opens extension options pages through the browser's own tab API, provides the internet://extensions page and its extension details (including Allow User Scripts, site access and file URL access), adds the Add-ons sub-menu in the More menu, enables native Chrome Web Store install, and exposes the chrome.userScripts extension API.",
       "default": true,
       "category": null,
       "dependencies": [
@@ -312,7 +312,7 @@
       "compatiblePackages": [
         {
           "packageName": "com.sec.android.app.sbrowser",
-          "name": "Samsung Internet",
+          "name": "Samsung Browser",
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#1B70E8",
@@ -342,7 +342,7 @@
       "compatiblePackages": [
         {
           "packageName": "com.sec.android.app.sbrowser",
-          "name": "Samsung Internet",
+          "name": "Samsung Browser",
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#1B70E8",
@@ -371,7 +371,7 @@
       "compatiblePackages": [
         {
           "packageName": "com.sec.android.app.sbrowser",
-          "name": "Samsung Internet",
+          "name": "Samsung Browser",
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#1B70E8",
@@ -391,14 +391,14 @@
     },
     {
       "name": "Remove default shortcuts",
-      "description": "Removes Samsung Internet's online default Quick Access shortcuts while keeping the Add shortcut (+) button and any user-added shortcuts.",
+      "description": "Removes Samsung Browser's online default Quick Access shortcuts while keeping the Add shortcut (+) button and any user-added shortcuts.",
       "default": true,
       "category": null,
       "dependencies": [],
       "compatiblePackages": [
         {
           "packageName": "com.sec.android.app.sbrowser",
-          "name": "Samsung Internet",
+          "name": "Samsung Browser",
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#1B70E8",
@@ -425,7 +425,7 @@
       "compatiblePackages": [
         {
           "packageName": "com.sec.android.app.sbrowser",
-          "name": "Samsung Internet",
+          "name": "Samsung Browser",
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#1B70E8",
@@ -452,7 +452,7 @@
       "compatiblePackages": [
         {
           "packageName": "com.sec.android.app.sbrowser",
-          "name": "Samsung Internet",
+          "name": "Samsung Browser",
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#1B70E8",
@@ -472,14 +472,14 @@
     },
     {
       "name": "Unlimited tabs",
-      "description": "Removes the 99-tab limit: Samsung Internet silently closes the oldest tab with a \"Max tabs reached (99). Oldest tab closed.\" snackbar once 99 tabs are open across all windows. This patch makes the tab limit unlimited, so new tabs are never rejected and session restore no longer drops tabs.",
+      "description": "Removes the 99-tab limit: Samsung Browser silently closes the oldest tab with a \"Max tabs reached (99). Oldest tab closed.\" snackbar once 99 tabs are open across all windows. This patch makes the tab limit unlimited, so new tabs are never rejected and session restore no longer drops tabs.",
       "default": true,
       "category": null,
       "dependencies": [],
       "compatiblePackages": [
         {
           "packageName": "com.sec.android.app.sbrowser",
-          "name": "Samsung Internet",
+          "name": "Samsung Browser",
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#1B70E8",
@@ -509,7 +509,7 @@
       "compatiblePackages": [
         {
           "packageName": "com.sec.android.app.sbrowser",
-          "name": "Samsung Internet",
+          "name": "Samsung Browser",
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#1B70E8",

@@ -1,3 +1,9 @@
+## [1.0.0-dev.3](https://github.com/MCPEngu/morphe-patches/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* Rename Samsung Internet to Samsung Browser ([bddabbf](https://github.com/MCPEngu/morphe-patches/commit/bddabbf1254b8ab89ff3007109aa1e1b402a2bf1))
+
 ## [1.0.0-dev.2](https://github.com/MCPEngu/morphe-patches/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-31)
 
 ### 🐛 Bug Fixes
