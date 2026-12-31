@@ -38,7 +38,7 @@ import java.util.concurrent.Executor;
  * <ul>
  *   <li>When signed with Samsung's privileged permissions, stock behavior is untouched.</li>
  *   <li>In {@code MODE_AUTO} (default): delegates to a third-party Credential Manager provider
- *       (e.g., KeePassDX, Bitwarden) if one is enabled, and transparently falls back to the
+ *       (e.g., Bitwarden) if one is enabled, and transparently falls back to the
  *       built-in EC P-256 passkey vault on non-cancellation errors (e.g., allowlist signature
  *       rejection). If no third-party CredMan provider is active (e.g., stock Samsung Pass + GMS),
  *       handles passkeys directly using the built-in vault.</li>

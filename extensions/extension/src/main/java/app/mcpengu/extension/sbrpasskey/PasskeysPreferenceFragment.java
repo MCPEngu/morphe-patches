@@ -215,7 +215,7 @@ public class PasskeysPreferenceFragment extends PreferenceFragmentCustom {
                 }));
         addPref(prefCtx, screen, "passkey_copy_json",
                 "Copy privileged_apps JSON",
-                "For KeePassDX custom privileged apps or Bitwarden patch options",
+                "For custom privileged apps or Bitwarden patch options",
                 () -> PasskeyCryptoStore.runOnVaultExecutor(() -> {
                     final String json = PasskeyCryptoStore.buildPrivilegedAppJson(activity);
                     mMainHandler.post(() -> {

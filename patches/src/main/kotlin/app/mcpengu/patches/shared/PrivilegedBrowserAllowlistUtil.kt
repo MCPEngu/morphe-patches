@@ -2,8 +2,8 @@ package app.mcpengu.patches.shared
 
 /**
  * Pure-Kotlin helper for updating Android Credential Manager / FIDO2 privileged browser allowlist
- * JSON files (`fido2_privileged_community.json` in Bitwarden, `passkeys_privileged_apps_community.json`
- * in KeePassDX) without external JSON library dependencies.
+ * JSON files (e.g. `fido2_privileged_community.json` in Bitwarden) without external JSON library
+ * dependencies.
  */
 internal object PrivilegedBrowserAllowlistUtil {
     const val DEFAULT_BROWSER_PACKAGES =
