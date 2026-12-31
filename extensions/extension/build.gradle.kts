@@ -3,5 +3,9 @@ extension {
 }
 
 android {
-    namespace = "app.template.extension"
+    namespace = "app.mcpengu.extension"
+}
+
+dependencies {
+    compileOnly(project(":extensions:extension:stub"))
 }
