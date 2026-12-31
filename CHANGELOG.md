@@ -1,3 +1,9 @@
+## [1.0.0-dev.2](https://github.com/MCPEngu/morphe-patches/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* Skip semantic-release issue actions in release config ([b649bcf](https://github.com/MCPEngu/morphe-patches/commit/b649bcf4325985b5200cc56663661b970a8e3ad5))
+
 ## 1.0.0-dev.1 (2026-12-30)
 
 ### ✨ New Features
