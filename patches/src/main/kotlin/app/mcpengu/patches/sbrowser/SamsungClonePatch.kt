@@ -23,7 +23,7 @@ private const val ORIGINAL_PACKAGE = "com.sec.android.app.sbrowser"
 private const val LEGACY_INTERNAL_ACCOUNT_TYPE = "com.internet.app.signin"
 private const val UNCLONED_INTERNAL_ACCOUNT_TYPE = "$ORIGINAL_PACKAGE.signin.morphe"
 private const val DEFAULT_CLONE_APP_NAME = "SBrowser Clone"
-private const val DEFAULT_CLONE_PACKAGE_NAME = "com.sec.android.app.sbrowser.morphe"
+private const val DEFAULT_CLONE_PACKAGE_NAME = "com.sec.android.app.sbrowser.clone"
 
 private val JAVA_KEYWORDS = setOf(
     "abstract", "assert", "boolean", "break", "byte", "case", "catch", "char", "class", "const",
