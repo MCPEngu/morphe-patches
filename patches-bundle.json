@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-31T08:43:12",
-  "description": "## 1.0.0 (2026-12-31)\n\n### ✨ New Features\n\n* Added Samsung Browser patches and extensions ([8bb4547](https://github.com/MCPEngu/morphe-patches/commit/8bb454782dda90d13022a0849df5eb420db6315f))\n\n### 🐛 Bug Fixes\n\n* Remove KeePassDX and Bitwarden screen capture patches ([1911d77](https://github.com/MCPEngu/morphe-patches/commit/1911d7785e027e63f3c541af9e5896ae2878be64))\n* Rename Samsung Internet to Samsung Browser ([bddabbf](https://github.com/MCPEngu/morphe-patches/commit/bddabbf1254b8ab89ff3007109aa1e1b402a2bf1))\n* Repair release configuration and sign bundles ([83e6b5e](https://github.com/MCPEngu/morphe-patches/commit/83e6b5e9d8e9a591ad48043cbace56d183811f0b))\n* Skip semantic-release issue actions in release config ([b649bcf](https://github.com/MCPEngu/morphe-patches/commit/b649bcf4325985b5200cc56663661b970a8e3ad5))",
-  "download_url": "https://github.com/MCPEngu/morphe-patches/releases/download/v1.0.0/patches-1.0.0.mpp",
+  "created_at": "2026-12-31T08:53:05",
+  "description": "## [1.0.1-dev.1](https://github.com/MCPEngu/morphe-patches/compare/v1.0.0...v1.0.1-dev.1) (2026-12-31)\n\n### 🐛 Bug Fixes\n\n* Change default clone package name to com.sec.android.app.sbrowser.clone ([613ad10](https://github.com/MCPEngu/morphe-patches/commit/613ad10abcde0ceb67a1c2064b87d5f3f358df94))",
+  "download_url": "https://github.com/MCPEngu/morphe-patches/releases/download/v1.0.1-dev.1/patches-1.0.1-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.0.0",
+  "version": "1.0.1-dev.1",
   "public_key": "dhPVRpS7C0SXg/x0+tSRT9nJjmSdJXhHuoXhKpgcOIc="
 }
