@@ -52,7 +52,7 @@ public final class SamsungCloudRpcBridge {
     public static final String CID_QUICK_ACCESS_V1 = SamsungCloudRecordSyncEngine.CID_QUICK_ACCESS_V1;
     public static final String CID_HISTORY = SamsungCloudRecordSyncEngine.CID_HISTORY;
 
-    public static final String KEY_AUTO_SYNC = "morphe_cloud_auto_sync";
+    public static final String KEY_AUTO_SYNC = "ss_cloud_auto_sync";
     public static final String KEY_OPEN_TABS = "sync_open_tabs_switch";
     public static final String KEY_BOOKMARKS = "sync_bookmarks_switch";
     public static final String KEY_SAVED_PAGES = "sync_saved_pages_switch";

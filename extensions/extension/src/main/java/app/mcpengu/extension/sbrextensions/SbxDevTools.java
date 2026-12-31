@@ -50,7 +50,7 @@ import java.util.Map;
  */
 public final class SbxDevTools {
     /** The socket the patch renames libterrace.so's listener to (preferred, ours per uid). */
-    private static final String SOCKET_OURS = "MorpheS_devtools_remote";
+    private static final String SOCKET_OURS = "ssbrows_devtools_remote";
     /** The stock browser's socket name; only tried when ours is absent (un-patched lib). */
     private static final String SOCKET_STOCK = "Terrace_devtools_remote";
     private static final int MAX_LOG = 1000;

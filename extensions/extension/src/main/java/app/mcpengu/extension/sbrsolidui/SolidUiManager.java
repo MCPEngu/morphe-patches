@@ -24,9 +24,9 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class SolidUiManager {
     public static final String TAG = "app.mcpengu.sbr.SolidUI";
-    private static final String PREFS_NAME = "morphe_solid_ui_prefs";
-    public static final String KEY_SOLID_ADDRESS_BAR = "pref_morphe_solid_address_bar";
-    public static final String KEY_SOLID_TABS = "pref_morphe_solid_tabs";
+    private static final String PREFS_NAME = "ss_solid_ui_prefs";
+    public static final String KEY_SOLID_ADDRESS_BAR = "pref_ss_solid_address_bar";
+    public static final String KEY_SOLID_TABS = "pref_ss_solid_tabs";
 
     private static volatile Boolean sSolidAddressBar;
     private static volatile Boolean sSolidTabs;
@@ -373,8 +373,7 @@ public final class SolidUiManager {
     }
 
     static String sbrowserBasePackage() {
-        // Derived from const-class so D8 cannot fold it into a string literal that
-        // SamsungClonePatch would rewrite to ".morphe".
+        // Derived from const-class so D8 cannot fold it into a string literal.
         return PreferenceFragmentCustom.class.getName().substring(0, 28);
     }
 

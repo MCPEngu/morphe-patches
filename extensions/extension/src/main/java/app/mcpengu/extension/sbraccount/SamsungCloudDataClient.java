@@ -82,7 +82,7 @@ public final class SamsungCloudDataClient {
     private static final SecureRandom sSecureRandom = new SecureRandom();
     private static volatile long sMasterFlowFailUntilMs = 0L;
 
-    private static final String PREF_NAME = "morphe_scloud_identity";
+    private static final String PREF_NAME = "ss_scloud_identity";
     private static final String KEY_DVC_ID = "dvc_id";
     private static final String KEY_ACTIVATE_EXP = "activate_dvc_exp";
     private static final String KEY_CDID = "cdid";

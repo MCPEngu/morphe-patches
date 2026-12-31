@@ -51,7 +51,7 @@ public final class SamsungCloudRecordSyncEngine {
     public static final String CID_QUICK_ACCESS_V1 = "kmjqYba23r";
     public static final String CID_HISTORY = "d8gjv0w9qx";
 
-    private static final String PREF_IDENTITY = "morphe_scloud_identity";
+    private static final String PREF_IDENTITY = "ss_scloud_identity";
     private static final String KEY_CATCHUP_PREFIX = "record_sync_catchup_v3_";
     private static final String KEY_SIGNIN_DB_INIT_PREFIX = "record_sync_signin_db_init_";
     private static final String KEY_LAST_SYNC_TS_PREFIX = "record_sync_ts_";

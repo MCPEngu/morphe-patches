@@ -22,7 +22,7 @@ import app.mcpengu.extension.sbraccount.SamsungPassBridge;
  */
 public final class PasskeysPreferenceRow {
     private static final String TAG = "app.mcpengu.sbr.Passkey";
-    public static final String PREF_KEY = "pref_morphe_passkeys";
+    public static final String PREF_KEY = "pref_ss_passkeys";
     private static final ConcurrentHashMap<String, Method> METHOD_CACHE = new ConcurrentHashMap<>();
     private static final Method MISSING_METHOD;
     static {

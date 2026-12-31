@@ -252,8 +252,7 @@ public final class SecureDnsPrivacyRow {
     }
 
     static String sbrowserBasePackage() {
-        // Derived from const-class so D8 cannot fold it into a string literal that
-        // SamsungClonePatch would rewrite to ".morphe".
+        // Derived from const-class so D8 cannot fold it into a string literal
         return com.sec.android.app.sbrowser.common.settings.PreferenceFragmentCustom.class
                 .getName().substring(0, 28);
     }

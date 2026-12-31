@@ -88,7 +88,7 @@ public final class SamsungLangPackDownloader {
             "com.samsung.android.settings.action.LANGUAGE_PACK_SETTINGS";
     private static final String ACTION_NATIVE_LANG_PACK_DOWNLOAD =
             "com.samsung.android.settings.action.REQUEST_LANGUAGE_PACK_DOWNLOAD";
-    private static final String PREFS_NAME = "morphe_langpack_prefs";
+    private static final String PREFS_NAME = "ss_langpack_prefs";
     private static final String PREF_INSTALLED_EN_VARIANTS = "installed_en_variants";
 
     private static final long STALE_APK_AGE_MS = 2L * 60L * 60L * 1000L;

@@ -68,22 +68,27 @@ import javax.crypto.spec.SecretKeySpec;
  * Encrypted local WebAuthn/Passkey credential vault and FIDO2/COSE/CBOR cryptographic engine.
  *
  * <p>Keys are EC P-256 ({@code secp256r1}, COSE alg {@code -7} ES256), persisted in
- * {@code files/morphe_passkeys_v1.enc} wrapped with an {@code AndroidKeyStore} AES-256-GCM
+ * {@code files/ss_passkeys_v1.enc} wrapped with an {@code AndroidKeyStore} AES-256-GCM
  * master key (with a private-prefs AES-256 fallback if KeyStore is unavailable).
  */
 public final class PasskeyCryptoStore {
     private static final String TAG = "app.mcpengu.sbr.Passkey";
 
-    private static final String VAULT_FILE = "morphe_passkeys_v1.enc";
-    private static final String AUTOBACKUP_FILE = "morphe_passkeys_autobackup.enc";
-    private static final String KEYSTORE_ALIAS = "morphe_passkey_master_v1";
-    private static final String KEYSTORE_ALIAS_SB_V2 = "morphe_passkey_master_sb_v2";
+    private static final String VAULT_FILE = "ss_passkeys_v1.enc";
+    private static final String LEGACY_VAULT_FILE = "morphe_passkeys_v1.enc";
+    private static final String AUTOBACKUP_FILE = "ss_passkeys_autobackup.enc";
+    private static final String LEGACY_AUTOBACKUP_FILE = "morphe_passkeys_autobackup.enc";
+    private static final String KEYSTORE_ALIAS = "ss_passkey_master_v1";
+    private static final String LEGACY_KEYSTORE_ALIAS = "morphe_passkey_master_v1";
+    private static final String KEYSTORE_ALIAS_SB_V2 = "ss_passkey_master_sb_v2";
+    private static final String LEGACY_KEYSTORE_ALIAS_SB_V2 = "morphe_passkey_master_sb_v2";
     private static final String PREFS_NAME = "mcpengu_passkey_prefs";
     private static final String KEY_STORAGE_MODE = "passkey_storage_mode";
     private static final String KEY_HARDWARE_BACKED = "passkey_hardware_backed";
     private static final String KEY_HARDWARE_AUTH_GATE = "passkey_hardware_auth_gate";
     private static final String KEY_CACHED_COUNT = "passkey_cached_count";
-    private static final String FALLBACK_PREFS = "morphe_passkey_vault_fallback";
+    private static final String FALLBACK_PREFS = "ss_passkey_vault_fallback";
+    private static final String LEGACY_FALLBACK_PREFS = "morphe_passkey_vault_fallback";
     private static final String FALLBACK_KEY = "aes_key_b64";
     private static final byte VAULT_VERSION = 1;
     private static final byte VAULT_VERSION_SB_V2 = 2;
@@ -97,7 +102,8 @@ public final class PasskeyCryptoStore {
     public static final String AUTH_BINDING_DEVICE_AUTH = "device-auth";
     public static final String AUTH_BINDING_NONE = "none";
 
-    private static final String BACKUP_FORMAT = "morphe-passkeys-backup-v1";
+    private static final String BACKUP_FORMAT = "ss-passkeys-backup-v1";
+    private static final String LEGACY_BACKUP_FORMAT = "morphe-passkeys-backup-v1";
     private static final String KDF_ARGON2ID = "argon2id";
     private static final String KDF_PBKDF2 = "pbkdf2-sha256";
     private static final int ARGON2_MEMORY_KIB = 19_456;
@@ -114,6 +120,8 @@ public final class PasskeyCryptoStore {
     private static final int MAX_PBKDF2_ITERATIONS = 2_000_000;
     private static final int MAX_BACKUP_READ_BYTES = 4 * 1024 * 1024;
     private static final byte[] SUBKEY_DOMAIN =
+            "ss-passkey-backup-subkey-v1".getBytes(StandardCharsets.UTF_8);
+    private static final byte[] LEGACY_SUBKEY_DOMAIN =
             "morphe-passkey-backup-subkey-v1".getBytes(StandardCharsets.UTF_8);
 
     private static final Object LOCK = new Object();
@@ -171,7 +179,7 @@ public final class PasskeyCryptoStore {
         }
         if (ctx == null) return 0;
         Context appCtx = ctx.getApplicationContext();
-        File file = new File(appCtx.getFilesDir(), VAULT_FILE);
+        File file = vaultFile(appCtx);
         if (!file.isFile() || file.length() < 1 + GCM_IV_LEN + 16) {
             return 0;
         }
@@ -541,7 +549,7 @@ public final class PasskeyCryptoStore {
             cached = sCachedVaultKeyLevel;
             if (cached != null) return cached;
             try {
-                File file = new File(appCtx.getFilesDir(), VAULT_FILE);
+                File file = vaultFile(appCtx);
                 if (file.isFile() && file.length() >= 1 + GCM_IV_LEN + 16) {
                     // Triggers v1 -> v2 StrongBox migration if needed.
                     readVaultLocked(appCtx);
@@ -551,22 +559,26 @@ public final class PasskeyCryptoStore {
                 }
                 KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
                 ks.load(null);
-                if (ks.containsAlias(KEYSTORE_ALIAS_SB_V2)) {
-                    KeyStore.Entry entry = ks.getEntry(KEYSTORE_ALIAS_SB_V2, null);
-                    if (entry instanceof KeyStore.SecretKeyEntry) {
-                        String lvl = extractSecurityLevelFromKeyInfo(
-                                getSecretKeyInfo(((KeyStore.SecretKeyEntry) entry).getSecretKey()), true);
-                        sCachedVaultKeyLevel = lvl;
-                        return lvl;
+                for (String alias : new String[]{KEYSTORE_ALIAS_SB_V2, LEGACY_KEYSTORE_ALIAS_SB_V2}) {
+                    if (ks.containsAlias(alias)) {
+                        KeyStore.Entry entry = ks.getEntry(alias, null);
+                        if (entry instanceof KeyStore.SecretKeyEntry) {
+                            String lvl = extractSecurityLevelFromKeyInfo(
+                                    getSecretKeyInfo(((KeyStore.SecretKeyEntry) entry).getSecretKey()), true);
+                            sCachedVaultKeyLevel = lvl;
+                            return lvl;
+                        }
                     }
                 }
-                if (ks.containsAlias(KEYSTORE_ALIAS)) {
-                    KeyStore.Entry entry = ks.getEntry(KEYSTORE_ALIAS, null);
-                    if (entry instanceof KeyStore.SecretKeyEntry) {
-                        String lvl = extractSecurityLevelFromKeyInfo(
-                                getSecretKeyInfo(((KeyStore.SecretKeyEntry) entry).getSecretKey()), false);
-                        sCachedVaultKeyLevel = lvl;
-                        return lvl;
+                for (String alias : new String[]{KEYSTORE_ALIAS, LEGACY_KEYSTORE_ALIAS}) {
+                    if (ks.containsAlias(alias)) {
+                        KeyStore.Entry entry = ks.getEntry(alias, null);
+                        if (entry instanceof KeyStore.SecretKeyEntry) {
+                            String lvl = extractSecurityLevelFromKeyInfo(
+                                    getSecretKeyInfo(((KeyStore.SecretKeyEntry) entry).getSecretKey()), false);
+                            sCachedVaultKeyLevel = lvl;
+                            return lvl;
+                        }
                     }
                 }
             } catch (Throwable ignored) {
@@ -596,13 +608,15 @@ public final class PasskeyCryptoStore {
         if (cached != null) return cached;
         KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
         ks.load(null);
-        if (ks.containsAlias(KEYSTORE_ALIAS_SB_V2)) {
-            KeyStore.Entry entry = ks.getEntry(KEYSTORE_ALIAS_SB_V2, null);
-            if (entry instanceof KeyStore.SecretKeyEntry) {
-                SecretKey existing = ((KeyStore.SecretKeyEntry) entry).getSecretKey();
-                if ("strongbox".equals(extractSecurityLevelFromKeyInfo(getSecretKeyInfo(existing), true))) {
-                    sCachedStrongBoxKey = existing;
-                    return existing;
+        for (String alias : new String[]{KEYSTORE_ALIAS_SB_V2, LEGACY_KEYSTORE_ALIAS_SB_V2}) {
+            if (ks.containsAlias(alias)) {
+                KeyStore.Entry entry = ks.getEntry(alias, null);
+                if (entry instanceof KeyStore.SecretKeyEntry) {
+                    SecretKey existing = ((KeyStore.SecretKeyEntry) entry).getSecretKey();
+                    if ("strongbox".equals(extractSecurityLevelFromKeyInfo(getSecretKeyInfo(existing), true))) {
+                        sCachedStrongBoxKey = existing;
+                        return existing;
+                    }
                 }
             }
         }
@@ -633,14 +647,16 @@ public final class PasskeyCryptoStore {
         try {
             KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
             ks.load(null);
-            if (ks.containsAlias(KEYSTORE_ALIAS)) {
-                KeyStore.Entry entry = ks.getEntry(KEYSTORE_ALIAS, null);
-                if (entry instanceof KeyStore.SecretKeyEntry) {
-                    SecretKey existing = ((KeyStore.SecretKeyEntry) entry).getSecretKey();
-                    String lvl = extractSecurityLevelFromKeyInfo(getSecretKeyInfo(existing), false);
-                    sCachedLegacyIsHardware = "tee".equals(lvl) || "strongbox".equals(lvl);
-                    sCachedLegacyKey = existing;
-                    return existing;
+            for (String alias : new String[]{KEYSTORE_ALIAS, LEGACY_KEYSTORE_ALIAS}) {
+                if (ks.containsAlias(alias)) {
+                    KeyStore.Entry entry = ks.getEntry(alias, null);
+                    if (entry instanceof KeyStore.SecretKeyEntry) {
+                        SecretKey existing = ((KeyStore.SecretKeyEntry) entry).getSecretKey();
+                        String lvl = extractSecurityLevelFromKeyInfo(getSecretKeyInfo(existing), false);
+                        sCachedLegacyIsHardware = "tee".equals(lvl) || "strongbox".equals(lvl);
+                        sCachedLegacyKey = existing;
+                        return existing;
+                    }
                 }
             }
             KeyGenerator kg = KeyGenerator.getInstance(
@@ -663,6 +679,14 @@ public final class PasskeyCryptoStore {
             sCachedLegacyIsHardware = false;
             SharedPreferences sp = ctx.getSharedPreferences(FALLBACK_PREFS, Context.MODE_PRIVATE);
             String existing = sp.getString(FALLBACK_KEY, null);
+            if (existing == null || existing.isEmpty()) {
+                String legacy = ctx.getSharedPreferences(LEGACY_FALLBACK_PREFS, Context.MODE_PRIVATE)
+                        .getString(FALLBACK_KEY, null);
+                if (legacy != null && !legacy.isEmpty()) {
+                    sp.edit().putString(FALLBACK_KEY, legacy).apply();
+                    existing = legacy;
+                }
+            }
             byte[] raw;
             if (existing != null && !existing.isEmpty()) {
                 raw = Base64.decode(existing, Base64.NO_WRAP);
@@ -686,7 +710,8 @@ public final class PasskeyCryptoStore {
             return new ArrayList<>(sCachedVaultRecords);
         }
         List<PasskeyRecord> out = new ArrayList<>();
-        File file = new File(ctx.getFilesDir(), VAULT_FILE);
+        File file = vaultFile(ctx);
+        boolean legacyFile = !VAULT_FILE.equals(file.getName());
         if (!file.isFile() || file.length() < 1 + GCM_IV_LEN + 16) {
             sCachedVaultRecords = new ArrayList<>();
             persistCachedCount(ctx, 0);
@@ -739,9 +764,11 @@ public final class PasskeyCryptoStore {
         }
 
         byte finalVer = ver;
+        boolean wroteNewFile = false;
         if (ver == VAULT_VERSION && isStrongBoxSupported(ctx)) {
             try {
                 byte writtenVer = writeVaultLocked(ctx, out);
+                wroteNewFile = true;
                 if (writtenVer == VAULT_VERSION_SB_V2) {
                     finalVer = VAULT_VERSION_SB_V2;
                     deleteKeystoreEntryQuietly(KEYSTORE_ALIAS);
@@ -750,6 +777,18 @@ public final class PasskeyCryptoStore {
             } catch (Throwable migrateErr) {
                 Log.w(TAG, "StrongBox vault key migration skipped, keeping v1 vault", migrateErr);
             }
+        }
+        if (legacyFile && !wroteNewFile && !new File(ctx.getFilesDir(), VAULT_FILE).isFile()) {
+            try {
+                writeVaultLocked(ctx, out);
+                wroteNewFile = true;
+            } catch (Throwable copyErr) {
+                Log.w(TAG, "Failed to migrate legacy passkey vault file", copyErr);
+            }
+        }
+        if (legacyFile && wroteNewFile) {
+            //noinspection ResultOfMethodCallIgnored
+            file.delete();
         }
         sCachedVaultRecords = new ArrayList<>(out);
         persistCachedCount(ctx, out.size());
@@ -873,6 +912,24 @@ public final class PasskeyCryptoStore {
         return false;
     }
 
+    private static File vaultFile(Context ctx) {
+        File current = new File(ctx.getFilesDir(), VAULT_FILE);
+        if (current.isFile()) return current;
+        File legacy = new File(ctx.getFilesDir(), LEGACY_VAULT_FILE);
+        return legacy.isFile() ? legacy : current;
+    }
+
+    private static File autoBackupFile(Context ctx) {
+        File current = new File(ctx.getFilesDir(), AUTOBACKUP_FILE);
+        if (current.isFile()) return current;
+        File legacy = new File(ctx.getFilesDir(), LEGACY_AUTOBACKUP_FILE);
+        return legacy.isFile() ? legacy : current;
+    }
+
+    private static boolean isSupportedBackupFormat(String fmt) {
+        return BACKUP_FORMAT.equals(fmt) || LEGACY_BACKUP_FORMAT.equals(fmt);
+    }
+
     private static void deleteKeystoreEntryQuietly(String alias) {
         if (alias == null || alias.isEmpty()) return;
         try {
@@ -981,7 +1038,7 @@ public final class PasskeyCryptoStore {
         String authBinding = AUTH_BINDING_NONE;
 
         if (STORAGE_MODE_DEVICE_BOUND.equals(getStorageMode(appCtx))) {
-            String alias = "morphe_pk_" + credIdB64;
+            String alias = "ss_pk_" + credIdB64;
             String desiredAuth = determineHardwareAuthMode(appCtx);
             GeneratedHardwareKey hw = null;
             if (isStrongBoxSupported(appCtx)) {
@@ -1359,7 +1416,7 @@ public final class PasskeyCryptoStore {
         try {
             masterKey = deriveArgon2KeyBytes(
                     passphrase, salt, ARGON2_MEMORY_KIB, ARGON2_ITERATIONS, ARGON2_PARALLELISM);
-            subKey = derivePerSyncAesKey(masterKey, syncSalt);
+            subKey = derivePerSyncAesKey(masterKey, syncSalt, BACKUP_FORMAT);
             iv = new byte[GCM_IV_LEN];
             RNG.nextBytes(iv);
             Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
@@ -1406,7 +1463,7 @@ public final class PasskeyCryptoStore {
         }
         JSONObject envelope = new JSONObject(backupJson.trim());
         String fmt = envelope.optString("format", "");
-        if (!BACKUP_FORMAT.equals(fmt)) {
+        if (!isSupportedBackupFormat(fmt)) {
             throw new IllegalArgumentException("Unsupported backup format: " + fmt);
         }
         String kdf = envelope.optString("kdf", KDF_PBKDF2);
@@ -1450,7 +1507,7 @@ public final class PasskeyCryptoStore {
         try {
             Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
             if (!syncSaltB64.isEmpty()) {
-                subKey = derivePerSyncAesKey(masterKey, b64UrlDecode(syncSaltB64));
+                subKey = derivePerSyncAesKey(masterKey, b64UrlDecode(syncSaltB64), fmt);
                 cipher.init(
                         Cipher.DECRYPT_MODE,
                         new SecretKeySpec(subKey, "AES"),
@@ -1557,7 +1614,7 @@ public final class PasskeyCryptoStore {
     }
 
     private static JSONObject readAutoBackupConfigLocked(Context ctx) {
-        File file = new File(ctx.getFilesDir(), AUTOBACKUP_FILE);
+        File file = autoBackupFile(ctx);
         if (!file.isFile() || file.length() < 1 + GCM_IV_LEN + 16) {
             return null;
         }
@@ -1634,7 +1691,7 @@ public final class PasskeyCryptoStore {
 
     public static boolean isAutoBackupConfigured(Context ctx) {
         if (ctx == null) return false;
-        File file = new File(ctx.getApplicationContext().getFilesDir(), AUTOBACKUP_FILE);
+        File file = autoBackupFile(ctx.getApplicationContext());
         return file.isFile() && file.length() >= 1 + GCM_IV_LEN + 16;
     }
 
@@ -1819,7 +1876,7 @@ public final class PasskeyCryptoStore {
             RNG.nextBytes(iv);
             byte[] ct;
             try {
-                subKey = derivePerSyncAesKey(derivedKey, syncSalt);
+                subKey = derivePerSyncAesKey(derivedKey, syncSalt, BACKUP_FORMAT);
                 SecretKeySpec aesKey = new SecretKeySpec(subKey, "AES");
                 Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
                 cipher.init(Cipher.ENCRYPT_MODE, aesKey, new GCMParameterSpec(GCM_TAG_BITS, iv));
@@ -1923,10 +1980,15 @@ public final class PasskeyCryptoStore {
 
     public static void disableAutoBackup(Context ctx) {
         if (ctx == null) return;
-        File file = new File(ctx.getApplicationContext().getFilesDir(), AUTOBACKUP_FILE);
+        File dir = ctx.getApplicationContext().getFilesDir();
+        File file = new File(dir, AUTOBACKUP_FILE);
+        File legacy = new File(dir, LEGACY_AUTOBACKUP_FILE);
         synchronized (LOCK) {
             if (file.exists()) {
                 file.delete();
+            }
+            if (legacy.exists()) {
+                legacy.delete();
             }
             sCachedAutoBackupStatus = new AutoBackupStatus(false, "", "", 0L, 0, "");
         }
@@ -1960,7 +2022,7 @@ public final class PasskeyCryptoStore {
         String backupJson = new String(baos.toByteArray(), StandardCharsets.UTF_8);
         JSONObject envelope = new JSONObject(backupJson.trim());
         String fmt = envelope.optString("format", "");
-        if (!BACKUP_FORMAT.equals(fmt)) {
+        if (!isSupportedBackupFormat(fmt)) {
             throw new IllegalArgumentException("Unsupported backup format: " + fmt);
         }
         String kdf = envelope.optString("kdf", KDF_PBKDF2);
@@ -2005,7 +2067,7 @@ public final class PasskeyCryptoStore {
         try {
             Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
             if (!syncSaltB64.isEmpty()) {
-                subKey = derivePerSyncAesKey(derivedKey, b64UrlDecode(syncSaltB64));
+                subKey = derivePerSyncAesKey(derivedKey, b64UrlDecode(syncSaltB64), fmt);
                 cipher.init(
                         Cipher.DECRYPT_MODE,
                         new SecretKeySpec(subKey, "AES"),
@@ -2113,11 +2175,12 @@ public final class PasskeyCryptoStore {
         }
     }
 
-    private static byte[] derivePerSyncAesKey(byte[] masterKey, byte[] syncSalt) throws Exception {
+    private static byte[] derivePerSyncAesKey(byte[] masterKey, byte[] syncSalt, String format)
+            throws Exception {
         Mac mac = Mac.getInstance("HmacSHA256");
         mac.init(new SecretKeySpec(masterKey, "HmacSHA256"));
         mac.update(syncSalt);
-        mac.update(SUBKEY_DOMAIN);
+        mac.update(LEGACY_BACKUP_FORMAT.equals(format) ? LEGACY_SUBKEY_DOMAIN : SUBKEY_DOMAIN);
         return mac.doFinal();
     }
 
