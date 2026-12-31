@@ -1246,7 +1246,7 @@ public final class SamsungCloudRecordSyncEngine {
         if ("com.internet.app.signin".equals(value) || value.equals(internalType)) {
             return true;
         }
-        return value.endsWith(".signin") || value.endsWith(".signin.morphe");
+        return value.endsWith(".signin") || value.endsWith(".signin.ss");
     }
 
     private static JSONObject normalizeForCloudUpload(JSONObject src) {

@@ -387,7 +387,7 @@ public final class SamsungAccountBridge {
         Context ctx = context != null ? context : getAppContext();
         String pkg = ctx != null ? ctx.getPackageName() : getOriginalSbrowserPackageName();
         if (getOriginalSbrowserPackageName().equals(pkg)) {
-            return pkg + ".signin.morphe";
+            return pkg + ".signin.ss";
         }
         return pkg + ".signin";
     }
